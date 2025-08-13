@@ -1,0 +1,675 @@
+<!-- هذا هو نموذج لموقع "bmn tv" مصمم بأسلوب عصري ومتجاوب، مع ميزات جديدة تستخدم Gemini API. -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bmn tv - اكتشف وتواصل</title>
+    <!-- تضمين مكتبة Tailwind CSS من خلال CDN لتسهيل التصميم -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* إضافة خط Inter لتحسين المظهر */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* لون خلفية أفتح وأكثر حداثة */
+            color: #334155;
+        }
+        /* تأثير الظل للأزرار والبطاقات */
+        .shadow-custom {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05), 0 6px 6px rgba(0,0,0,0.02);
+        }
+        /* إخفاء شريط التمرير ولكن السماح بالتحريك */
+        .hide-scrollbar {
+            -ms-overflow-style: none; /* Internet Explorer 10+ */
+            scrollbar-width: none; /* Firefox */
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none; /* Safari and Chrome */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- قسم الهيدر (شريط التنقل) -->
+    <header class="bg-white shadow-custom sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- اسم الموقع أو الشعار -->
+            <a href="#" class="text-3xl font-bold text-indigo-600">bmn tv</a>
+
+            <!-- قائمة التنقل (تظهر على الشاشات الكبيرة فقط) -->
+            <nav class="hidden md:flex items-center space-x-6 space-x-reverse">
+                <a href="#video-chat-section" class="text-gray-600 hover:text-indigo-600 transition duration-300 font-medium">دردشة الفيديو</a>
+                <a href="#text-chat-section" class="text-gray-600 hover:text-indigo-600 transition duration-300 font-medium">الدردشة الكتابية</a>
+                <a href="#member-videos-section" class="text-gray-600 hover:text-indigo-600 transition duration-300 font-medium">فيديوهات الأعضاء</a>
+                <a href="#publish-video-section" class="text-gray-600 hover:text-indigo-600 transition duration-300 font-medium">نشر فيديو</a>
+                <a href="#join" class="bg-indigo-600 text-white font-bold py-2 px-6 rounded-full hover:bg-indigo-700 transition duration-300 transform hover:scale-105">انضم إلينا</a>
+
+                <!-- قائمة منسدلة لاختيار اللغة -->
+                <div class="relative group">
+                    <button class="flex items-center text-gray-600 hover:text-indigo-600 transition duration-300 focus:outline-none">
+                        <span class="ml-1">اللغة</span>
+                        <svg class="h-4 w-4 mr-1 transition-transform transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="absolute left-0 mt-2 w-40 bg-white rounded-md shadow-lg hidden group-hover:block transition-all duration-300 z-10">
+                        <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">العربية</a>
+                        <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">English</a>
+                        <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Español</a>
+                        <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Français</a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- زر القائمة للجوال (يظهر على الشاشات الصغيرة فقط) -->
+            <button id="menu-button" class="md:hidden text-gray-600 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- قائمة الجوال (مخفية بشكل افتراضي وتظهر عند الضغط على الزر) -->
+        <div id="mobile-menu" class="md:hidden bg-white shadow-lg py-2 hidden">
+            <a href="#video-chat-section" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 font-medium">دردشة الفيديو</a>
+            <a href="#text-chat-section" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 font-medium">الدردشة الكتابية</a>
+            <a href="#member-videos-section" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 font-medium">فيديوهات الأعضاء</a>
+            <a href="#publish-video-section" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 font-medium">نشر فيديو</a>
+            <a href="#join" class="block px-4 py-2 text-indigo-600 font-bold hover:bg-indigo-50">انضم إلينا</a>
+            <a href="#" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">العربية</a>
+            <a href="#" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">English</a>
+            <a href="#" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Español</a>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو (الصفحة الرئيسية) -->
+    <section class="bg-white py-20 md:py-32 rounded-b-3xl shadow-custom">
+        <div class="container mx-auto text-center px-4">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-4">اكتشف علاقتك القادمة</h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                منصتنا تساعدك على العثور على شريك الحياة المناسب لك. انضم إلى مجتمعنا وابدأ رحلتك اليوم.
+            </p>
+            <div id="auth-status" class="hidden">
+                <span class="text-lg text-green-600 font-bold">أهلاً بك، ID المستخدم: <span id="user-id"></span></span>
+            </div>
+            <a href="#join" id="join-button" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-full hover:bg-indigo-700 transition duration-300 transform hover:scale-105 shadow-lg">ابدأ مجاناً</a>
+        </div>
+    </section>
+
+    <!-- قسم "كيف نعمل" -->
+    <section id="about" class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-900 mb-12">كيف نعمل؟</h2>
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2">
+                    <img src="https://placehold.co/600x400/3b82f6/e0e7ff?text=تواصل+مباشر" alt="Live connection illustration" class="rounded-3xl shadow-custom w-full h-auto">
+                </div>
+                <div class="md:w-1/2 text-center md:text-right">
+                    <p class="text-gray-700 leading-relaxed text-xl mb-4">
+                        نحن نستخدم خوارزميات متطورة لمساعدتك في العثور على الأشخاص الذين يشاركونك اهتماماتك وقيمك. العملية بسيطة وآمنة تماماً.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed text-xl">
+                        كل ما عليك هو إنشاء ملفك الشخصي، وسنوفر لك أفضل المطابقات الممكنة للتواصل معهم مباشرة عبر الفيديو أو الدردشة.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم ميزة دردشة الفيديو (واجهة توضيحية) -->
+    <section id="video-chat-section" class="bg-white py-16 md:py-24 rounded-3xl shadow-custom mx-4 mb-8">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-900 mb-12">دردشة الفيديو المباشرة</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                <div class="w-full md:w-1/2 bg-gray-900 rounded-2xl shadow-lg p-2">
+                    <h3 class="text-xl font-semibold text-white text-center mb-2">كاميرتك</h3>
+                    <video id="localVideo" class="w-full rounded-xl border-4 border-indigo-500" autoplay muted></video>
+                </div>
+                <div class="w-full md:w-1/2 bg-gray-900 rounded-2xl shadow-lg p-2">
+                    <h3 class="text-xl font-semibold text-white text-center mb-2">الطرف الآخر</h3>
+                    <video id="remoteVideo" class="w-full rounded-xl border-4 border-gray-700" autoplay></video>
+                </div>
+            </div>
+            <div class="flex justify-center mt-8 gap-4">
+                <button id="start-video" class="bg-green-500 text-white font-bold py-3 px-8 rounded-full hover:bg-green-600 transition duration-300 transform hover:scale-105 shadow-md">شغّل الكاميرا</button>
+                <button id="stop-video" class="bg-red-500 text-white font-bold py-3 px-8 rounded-full hover:bg-red-600 transition duration-300 transform hover:scale-105 shadow-md">أوقف الكاميرا</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الدردشة الكتابية (واجهة توضيحية) -->
+    <section id="text-chat-section" class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-900 mb-12">الدردشة الكتابية</h2>
+            <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-custom p-6">
+                <!-- نافذة الدردشة مع ميزة TTS -->
+                <div id="chat-messages" class="h-64 overflow-y-auto border-b-2 border-gray-200 pb-4 mb-4 space-y-4 text-right">
+                    <!-- رسالة توضيحية مع زر القراءة -->
+                    <div class="flex justify-start items-center">
+                        <button class="play-audio-btn text-gray-500 hover:text-indigo-600 transition duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.81 5 3.52 5 6.71s-2.11 5.9-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                        </button>
+                        <div class="bg-gray-100 rounded-bl-xl rounded-tr-xl rounded-br-xl p-3 max-w-xs ml-2">
+                            <p class="text-base text-gray-800" data-text="مرحباً! كيف حالك؟">مرحباً! كيف حالك؟</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- حقل إرسال الرسالة -->
+                <div class="flex gap-2">
+                    <input type="text" id="chat-input" placeholder="اكتب رسالتك هنا..." class="w-full px-4 py-3 border-2 border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-600 text-right">
+                    <button id="send-chat" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-full hover:bg-indigo-700 transition duration-300 transform hover:scale-105">إرسال</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم نشر فيديو جديد (واجهة توضيحية) -->
+    <section id="publish-video-section" class="bg-indigo-50 py-16 md:py-24 rounded-3xl shadow-custom mx-4 mb-8">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-8">انشر فيديو جديد</h2>
+            <p class="text-lg text-gray-700 max-w-2xl mx-auto mb-8">
+                شارك لحظاتك المميزة مع مجتمع bmn tv.
+            </p>
+            <div class="max-w-xl mx-auto bg-white p-8 rounded-3xl shadow-custom">
+                <form>
+                    <div class="mb-4 text-right">
+                        <label for="video-title" class="block text-gray-700 font-bold mb-2">عنوان الفيديو</label>
+                        <input type="text" id="video-title" name="video-title" placeholder="اكتب عنواناً جذاباً للفيديو" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 text-right" required>
+                    </div>
+                    <div class="mb-4 text-right">
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="video-description" class="block text-gray-700 font-bold">وصف الفيديو</label>
+                            <!-- زر Gemini API لتوليد الوصف ✨ -->
+                            <button type="button" id="generate-description-btn" class="flex items-center text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition duration-300">
+                                <span class="ml-1">توليد تلقائي</span>
+                                <span class="text-lg">✨</span>
+                            </button>
+                        </div>
+                        <textarea id="video-description" name="video-description" rows="4" placeholder="أضف وصفاً للفيديو..." class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 text-right" required></textarea>
+                    </div>
+                    <div class="mb-6">
+                        <label for="video-file" class="block text-gray-700 font-bold mb-2 text-right">اختر ملف الفيديو</label>
+                        <input type="file" id="video-file" name="video-file" accept="video/*" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 text-right">
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-full hover:bg-indigo-700 transition duration-300 transform hover:scale-105">نشر الفيديو</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم فيديوهات الأعضاء مع التعليقات (واجهة توضيحية) -->
+    <section id="member-videos-section" class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-900 mb-12">فيديوهات الأعضاء</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- بطاقة فيديو توضيحية مع التعليقات -->
+                <div class="bg-white rounded-3xl shadow-custom overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://placehold.co/600x400/3b82f6/e0e7ff?text=فيديو+1" alt="Placeholder video" class="w-full h-auto">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-semibold text-gray-800">عنوان الفيديو الأول</h3>
+                            <button class="bg-indigo-600 text-white font-bold text-sm py-2 px-5 rounded-full hover:bg-indigo-700 transition duration-300">متابعة</button>
+                        </div>
+                        <p class="text-gray-600 text-base mb-4">وصف قصير للفيديو ونشاط العضو.</p>
+                        
+                        <div class="mt-4 border-t-2 border-gray-200 pt-4">
+                            <h4 class="text-lg font-bold text-gray-800 mb-2">التعليقات</h4>
+                            <div class="bg-gray-100 rounded-xl p-3 text-base mb-2 text-right">
+                                <p class="font-bold text-gray-700">عضو 1:</p>
+                                <p>فيديو رائع! استمر في الإبداع.</p>
+                            </div>
+                            <div class="bg-gray-100 rounded-xl p-3 text-base text-right">
+                                <p class="font-bold text-gray-700">عضو 2:</p>
+                                <p>أعجبتني فكرة الفيديو كثيراً.</p>
+                            </div>
+                            <div class="flex mt-4 gap-2">
+                                <input type="text" placeholder="اكتب تعليقك..." class="w-full px-4 py-2 text-base border-2 border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-600 text-right">
+                                <button class="bg-indigo-600 text-white font-bold text-sm py-2 px-6 rounded-full hover:bg-indigo-700 transition duration-300">نشر</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- بطاقة فيديو توضيحية أخرى مع التعليقات -->
+                <div class="bg-white rounded-3xl shadow-custom overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://placehold.co/600x400/e0e7ff/3b82f6?text=فيديو+2" alt="Placeholder video" class="w-full h-auto">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-semibold text-gray-800">عنوان الفيديو الثاني</h3>
+                            <button class="bg-indigo-600 text-white font-bold text-sm py-2 px-5 rounded-full hover:bg-indigo-700 transition duration-300">متابعة</button>
+                        </div>
+                        <p class="text-gray-600 text-base mb-4">وصف قصير للفيديو ونشاط العضو.</p>
+
+                        <div class="mt-4 border-t-2 border-gray-200 pt-4">
+                            <h4 class="text-lg font-bold text-gray-800 mb-2">التعليقات</h4>
+                            <div class="bg-gray-100 rounded-xl p-3 text-base mb-2 text-right">
+                                <p class="font-bold text-gray-700">عضو 3:</p>
+                                <p>محتوى مميز، شكراً للمشاركة.</p>
+                            </div>
+                            <div class="flex mt-4 gap-2">
+                                <input type="text" placeholder="اكتب تعليقك..." class="w-full px-4 py-2 text-base border-2 border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-600 text-right">
+                                <button class="bg-indigo-600 text-white font-bold text-sm py-2 px-6 rounded-full hover:bg-indigo-700 transition duration-300">نشر</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- بطاقة فيديو توضيحية ثالثة مع التعليقات -->
+                <div class="bg-white rounded-3xl shadow-custom overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://placehold.co/600x400/4c7c8c/e0e7ff?text=فيديو+3" alt="Placeholder video" class="w-full h-auto">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-semibold text-gray-800">عنوان الفيديو الثالث</h3>
+                            <button class="bg-indigo-600 text-white font-bold text-sm py-2 px-5 rounded-full hover:bg-indigo-700 transition duration-300">متابعة</button>
+                        </div>
+                        <p class="text-gray-600 text-base mb-4">وصف قصير للفيديو ونشاط العضو.</p>
+
+                        <div class="mt-4 border-t-2 border-gray-200 pt-4">
+                            <h4 class="text-lg font-bold text-gray-800 mb-2">التعليقات</h4>
+                            <div class="flex mt-4 gap-2">
+                                <input type="text" placeholder="اكتب تعليقك..." class="w-full px-4 py-2 text-base border-2 border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-600 text-right">
+                                <button class="bg-indigo-600 text-white font-bold text-sm py-2 px-6 rounded-full hover:bg-indigo-700 transition duration-300">نشر</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التسجيل مع ميزة "الدخول كضيف" -->
+    <section id="join" class="py-16 md:py-24 bg-indigo-50 rounded-3xl shadow-custom mx-4 mb-8">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-8">ابدأ رحلتك اليوم!</h2>
+            <p class="text-lg text-gray-700 max-w-2xl mx-auto mb-8">
+                انضم إلى آلاف الأعضاء وابدأ في بناء علاقات ذات معنى. التسجيل مجاني وسهل!
+            </p>
+            <div id="auth-buttons-container" class="max-w-xl mx-auto bg-white p-8 rounded-3xl shadow-custom">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">سجل الآن</h3>
+                <!-- زر تسجيل الدخول عبر جوجل -->
+                <button class="w-full bg-white border-2 border-gray-300 text-gray-700 font-bold py-3 px-4 rounded-full flex items-center justify-center gap-2 mb-4 hover:bg-gray-50 transition duration-300 transform hover:scale-105">
+                    <svg class="h-6 w-6" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M44.5 20H24v8.5h11.8c-.85 4.88-3.32 8.71-6.73 11.37-2.61 2.05-5.96 3.25-9.07 3.25-8.5 0-15.5-6.72-15.5-15.5s7-15.5 15.5-15.5c4.67 0 8.52 1.95 11.23 4.55l7.56-7.3c-4.73-4.72-11.45-7.65-18.79-7.65C13.25 1 2 12.25 2 26s11.25 25 25 25c13.75 0 24.5-9.45 24.5-24.5 0-1.6-.2-3.14-.5-4.6z" fill="#4285F4"/>
+                        <path d="M2.022 26.002C2.022 29.58 3.038 32.96 4.982 35.856L12.923 28.53C12.39 26.96 12.062 25.32 12.062 23.66C12.062 21.996 12.39 20.356 12.923 18.786L4.982 11.46C3.038 14.356 2.022 17.732 2.022 21.312V26.002H2.022Z" fill="#FBBC05"/>
+                        <path d="M27 50C31.5 50 35.75 48.5 39.12 45.86L31.56 38.56C29.6 40.11 27.36 40.94 25.04 40.94C18.66 40.94 13.14 36.31 11.14 30.12L3.8 35.53C6.44 40.66 12.54 44.56 20 44.56C22.68 44.56 25.18 44.02 27 43.1L27 50Z" fill="#34A853"/>
+                        <path d="M50 26.002C50 24.316 49.77 22.784 49.33 21.35H25V30H39.814C39.19 33.628 37.126 36.634 34.156 38.654L41.7 45.922C46.12 41.764 49 34.6 49 26.002H50Z" fill="#EA4335"/>
+                    </svg>
+                    <span>سجل عبر حساب جوجل</span>
+                </button>
+                <!-- زر تسجيل الدخول كضيف (جديد) -->
+                <button id="guest-login-btn" class="w-full bg-gray-600 text-white font-bold py-3 px-4 rounded-full flex items-center justify-center gap-2 hover:bg-gray-700 transition duration-300 transform hover:scale-105">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span>تسجيل الدخول كضيف</span>
+                </button>
+            </div>
+            <!-- زر تسجيل الخروج، مخفي مبدئياً -->
+            <button id="sign-out-btn" class="hidden mt-4 bg-red-600 text-white font-bold py-3 px-8 rounded-full hover:bg-red-700 transition duration-300 transform hover:scale-105 shadow-lg">
+                تسجيل الخروج
+            </button>
+        </div>
+    </section>
+
+    <!-- قسم الفوتر (تذييل الصفحة) -->
+    <footer class="bg-gray-900 text-white py-8 rounded-t-3xl">
+        <div class="container mx-auto text-center px-4">
+            <p class="text-gray-400">&copy; 2024 bmn tv. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK Scripts -->
+    <script type="module">
+        // استيراد وحدات Firebase الأساسية
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        
+        // المتغيرات العامة التي يتم توفيرها تلقائياً من قبل البيئة
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let auth;
+        let db;
+
+        // تهيئة Firebase عند تحميل الصفحة
+        if (Object.keys(firebaseConfig).length > 0) {
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+
+            // الاستماع إلى حالة المصادقة لتحديث واجهة المستخدم
+            onAuthStateChanged(auth, (user) => {
+                const authButtonsContainer = document.getElementById('auth-buttons-container');
+                const authStatus = document.getElementById('auth-status');
+                const userIdSpan = document.getElementById('user-id');
+                const signOutButton = document.getElementById('sign-out-btn');
+
+                if (user) {
+                    console.log("المستخدم مسجل دخوله:", user.uid);
+                    if (authButtonsContainer) authButtonsContainer.classList.add('hidden');
+                    if (authStatus) authStatus.classList.remove('hidden');
+                    if (userIdSpan) userIdSpan.textContent = user.uid;
+                    if (signOutButton) signOutButton.classList.remove('hidden');
+                } else {
+                    console.log("المستخدم غير مسجل دخوله.");
+                    if (authButtonsContainer) authButtonsContainer.classList.remove('hidden');
+                    if (authStatus) authStatus.classList.add('hidden');
+                    if (signOutButton) signOutButton.classList.add('hidden');
+                }
+            });
+
+            // تسجيل الدخول كضيف تلقائياً عند تحميل الصفحة إذا لم يكن هناك توكن
+            if (initialAuthToken) {
+                signInWithCustomToken(auth, initialAuthToken)
+                    .then(() => console.log("تم تسجيل الدخول باستخدام التوكن المخصص."))
+                    .catch((error) => console.error("خطأ في تسجيل الدخول بالتوكن المخصص:", error));
+            } else {
+                signInAnonymously(auth)
+                    .then(() => console.log("تم تسجيل الدخول كضيف تلقائياً."))
+                    .catch((error) => console.error("خطأ في تسجيل الدخول كضيف:", error));
+            }
+
+            // إضافة معالج لزر تسجيل الدخول كضيف
+            const guestLoginBtn = document.getElementById('guest-login-btn');
+            if (guestLoginBtn) {
+                guestLoginBtn.addEventListener('click', async () => {
+                    try {
+                        const userCredential = await signInAnonymously(auth);
+                        console.log("تم تسجيل الدخول بنجاح كضيف:", userCredential.user.uid);
+                    } catch (error) {
+                        console.error("خطأ في تسجيل الدخول كضيف:", error);
+                    }
+                });
+            }
+
+            // إضافة معالج لزر تسجيل الخروج
+            const signOutBtn = document.getElementById('sign-out-btn');
+            if (signOutBtn) {
+                signOutBtn.addEventListener('click', async () => {
+                    try {
+                        await signOut(auth);
+                        console.log("تم تسجيل الخروج بنجاح.");
+                    } catch (error) {
+                        console.error("خطأ في تسجيل الخروج:", error);
+                    }
+                });
+            }
+
+        } else {
+            console.error("Firebase config is missing. The authentication feature will not work.");
+        }
+    </script>
+    
+    <!-- سكربت جافاسكربت بسيط لتشغيل قائمة الجوال والكاميرا -->
+    <script>
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const localVideo = document.getElementById('localVideo');
+        const startButton = document.getElementById('start-video');
+        const stopButton = document.getElementById('stop-video');
+        let localStream;
+
+        startButton.addEventListener('click', async () => {
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                localVideo.srcObject = localStream;
+                console.log("تم تشغيل الكاميرا بنجاح.");
+            } catch (err) {
+                console.error("خطأ في الوصول إلى الكاميرا: ", err);
+                const errorMessage = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mt-4 text-right" role="alert"><strong class="font-bold">خطأ!</strong><span class="block sm:inline"> تعذر الوصول إلى الكاميرا. يرجى التأكد من السماح بالوصول في إعدادات المتصفح.</span></div>`;
+                document.getElementById('video-chat-section').insertAdjacentHTML('beforeend', errorMessage);
+            }
+        });
+
+        stopButton.addEventListener('click', () => {
+            if (localStream) {
+                localStream.getTracks().forEach(track => track.stop());
+                localVideo.srcObject = null;
+                console.log("تم إيقاف الكاميرا.");
+            }
+        });
+
+        // ================================================================
+        // إضافة ميزات Gemini API
+        // ================================================================
+
+        // ----------------- ميزة TTS (تحويل النص إلى كلام) -----------------
+
+        // وظيفة مساعدة لتحويل PCM إلى ملف WAV
+        function pcmToWav(pcmData, sampleRate) {
+            const numChannels = 1;
+            const bytesPerSample = 2; // PCM16
+            const blockAlign = numChannels * bytesPerSample;
+            const byteRate = sampleRate * blockAlign;
+
+            const buffer = new ArrayBuffer(44 + pcmData.length * bytesPerSample);
+            const view = new DataView(buffer);
+
+            // WAV header
+            let offset = 0;
+            // ChunkID: "RIFF"
+            view.setUint32(offset, 0x52494646, false); offset += 4;
+            // ChunkSize
+            view.setUint32(offset, 36 + pcmData.length * bytesPerSample, true); offset += 4;
+            // Format: "WAVE"
+            view.setUint32(offset, 0x57415645, false); offset += 4;
+            // Subchunk1ID: "fmt "
+            view.setUint32(offset, 0x666d7420, false); offset += 4;
+            // Subchunk1Size
+            view.setUint32(offset, 16, true); offset += 4;
+            // AudioFormat: PCM (1)
+            view.setUint16(offset, 1, true); offset += 2;
+            // NumChannels
+            view.setUint16(offset, numChannels, true); offset += 2;
+            // SampleRate
+            view.setUint32(offset, sampleRate, true); offset += 4;
+            // ByteRate
+            view.setUint32(offset, byteRate, true); offset += 4;
+            // BlockAlign
+            view.setUint16(offset, blockAlign, true); offset += 2;
+            // BitsPerSample
+            view.setUint16(offset, 16, true); offset += 2;
+            // Subchunk2ID: "data"
+            view.setUint32(offset, 0x64617461, false); offset += 4;
+            // Subchunk2Size
+            view.setUint32(offset, pcmData.length * bytesPerSample, true); offset += 4;
+
+            // Write PCM data
+            for (let i = 0; i < pcmData.length; i++, offset += 2) {
+                view.setInt16(offset, pcmData[i], true);
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        // وظيفة لتحويل Base64 إلى ArrayBuffer
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // دالة لإضافة رسالة جديدة إلى واجهة الدردشة
+        function addChatMessage(message, isUser = false) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex items-center mt-4 ${isUser ? 'justify-end' : 'justify-start'}`;
+            
+            const playButton = `<button class="play-audio-btn text-gray-500 hover:text-indigo-600 transition duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.81 5 3.52 5 6.71s-2.11 5.9-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                                </button>`;
+            
+            const messageBubble = `<div class="p-3 max-w-xs ml-2 rounded-xl ${isUser ? 'bg-indigo-600 text-white rounded-tl-xl rounded-tr-xl rounded-bl-xl' : 'bg-gray-100 text-gray-800 rounded-bl-xl rounded-tr-xl rounded-br-xl'}">
+                                     <p class="text-base" data-text="${message}">${message}</p>
+                                   </div>`;
+
+            if (isUser) {
+                messageDiv.innerHTML = `${messageBubble}`;
+            } else {
+                messageDiv.innerHTML = `${playButton}${messageBubble}`;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight; // التمرير إلى أسفل تلقائياً
+        }
+
+        // إضافة رسائل توضيحية لملء واجهة المستخدم
+        addChatMessage("مرحباً! كيف حالك؟");
+        addChatMessage("أهلاً بك! أنا بخير، شكراً لك.", true);
+        addChatMessage("سررت بالتحدث معك.");
+
+        // معالج لزر إرسال الرسائل في الدردشة
+        document.getElementById('send-chat').addEventListener('click', () => {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (message) {
+                addChatMessage(message, true); // عرض رسالة المستخدم
+                input.value = '';
+            }
+        });
+
+        // معالج النقر على أزرار تشغيل الصوت
+        document.getElementById('chat-messages').addEventListener('click', async (e) => {
+            if (e.target.closest('.play-audio-btn')) {
+                const button = e.target.closest('.play-audio-btn');
+                const messageText = button.nextElementSibling.querySelector('p').dataset.text;
+                
+                // إضافة مؤشر تحميل
+                const loadingIndicator = document.createElement('span');
+                loadingIndicator.textContent = '...';
+                loadingIndicator.className = 'animate-pulse text-gray-500 mr-2';
+                button.innerHTML = '';
+                button.appendChild(loadingIndicator);
+
+                console.log(`جارٍ تحويل النص إلى كلام: "${messageText}"`);
+
+                const payload = {
+                    contents: [{
+                        parts: [{ text: messageText }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: "Rasalgethi" }
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+                
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const audioData = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType;
+
+                    if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                        const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                        const pcmData = base64ToArrayBuffer(audioData);
+                        const pcm16 = new Int16Array(pcmData);
+                        const wavBlob = pcmToWav(pcm16, sampleRate);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+                        const audio = new Audio(audioUrl);
+                        audio.play();
+                        
+                        console.log("تم تشغيل الصوت بنجاح.");
+                    } else {
+                        console.error("فشل في الحصول على بيانات الصوت من API.");
+                    }
+                } catch (error) {
+                    console.error("خطأ في استدعاء Gemini API (TTS):", error);
+                } finally {
+                    // إزالة مؤشر التحميل وإعادة الزر إلى حالته الأصلية
+                    button.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.81 5 3.52 5 6.71s-2.11 5.9-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>`;
+                }
+            }
+        });
+
+
+        // ----------------- ميزة مولد وصف الفيديو -----------------
+        
+        const generateDescriptionBtn = document.getElementById('generate-description-btn');
+        const videoTitleInput = document.getElementById('video-title');
+        const videoDescriptionTextarea = document.getElementById('video-description');
+        
+        generateDescriptionBtn.addEventListener('click', async () => {
+            const title = videoTitleInput.value.trim();
+            if (!title) {
+                showModal('خطأ', 'الرجاء كتابة عنوان الفيديو أولاً.');
+                return;
+            }
+
+            // إضافة مؤشر تحميل
+            const originalText = generateDescriptionBtn.innerHTML;
+            generateDescriptionBtn.innerHTML = '... جاري التوليد';
+            generateDescriptionBtn.disabled = true;
+
+            const prompt = `اكتب وصفًا إبداعيًا وجذابًا لفيديو على منصة اجتماعية بعنوان: "${title}". اجعل الوصف موجزًا وملهمًا وذا صلة.`;
+
+            const chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+            const payload = { contents: chatHistory };
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const description = result.candidates?.[0]?.content?.parts?.[0]?.text || 'تعذر توليد الوصف. يرجى المحاولة مرة أخرى.';
+                
+                // إدراج الوصف في حقل النص
+                videoDescriptionTextarea.value = description;
+
+            } catch (error) {
+                console.error("خطأ في استدعاء Gemini API (توليد نص):", error);
+                showModal('خطأ', 'فشل في توليد الوصف. يرجى التحقق من اتصالك بالإنترنت والمحاولة لاحقاً.');
+            } finally {
+                // إزالة مؤشر التحميل وإعادة الزر إلى حالته الأصلية
+                generateDescriptionBtn.innerHTML = originalText;
+                generateDescriptionBtn.disabled = false;
+            }
+        });
+
+        // ----------------- نافذة تنبيه بديلة عن alert() -----------------
+        
+        function showModal(title, message) {
+            const modalHtml = `
+                <div id="custom-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50 flex items-center justify-center">
+                    <div class="bg-white p-8 rounded-lg shadow-xl max-w-sm w-full mx-4 text-center">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">${title}</h3>
+                        <p class="text-gray-700 mb-6">${message}</p>
+                        <button onclick="document.getElementById('custom-modal').remove()" class="bg-indigo-600 text-white font-bold py-2 px-6 rounded-full hover:bg-indigo-700 transition duration-300">موافق</button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+        }
+    </script>
+</body>
+</html>
